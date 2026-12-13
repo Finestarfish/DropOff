@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATA_DIR: /app/data
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in your environment}
+    volumes:
+      - dropoff-data:/app/data
+    restart: unless-stopped
+volumes:
+  dropoff-data:
